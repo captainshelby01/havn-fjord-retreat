@@ -20,6 +20,8 @@ const sources = {
     'https://images.unsplash.com/photo-1723527254498-902eb5760501?auto=format&fit=crop&w=2400&q=88',
   fjord:
     'https://images.pexels.com/photos/33050212/pexels-photo-33050212.jpeg?auto=compress&cs=tinysrgb&w=2400',
+  housekitchen:
+    'https://images.pexels.com/photos/29925933/pexels-photo-29925933.jpeg?auto=compress&cs=tinysrgb&w=2400',
 }
 
 const widths = [960, 1440, 1920]

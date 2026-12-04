@@ -1,5 +1,6 @@
 import { HeroSceneController } from './components/HeroSceneController'
 import { IntroductionSection } from './components/IntroductionSection'
+import { TheHouseSection } from './components/TheHouseSection'
 import { SkipLink } from './components/SkipLink'
 
 export default function App() {
@@ -9,6 +10,7 @@ export default function App() {
       <main>
         <HeroSceneController />
         <IntroductionSection />
+        <TheHouseSection />
       </main>
     </>
   )
