@@ -20,6 +20,18 @@ AVIF, WebP and JPEG variants at 960 / 1440 / 1920 px into `public/images`.
 npm run images
 ```
 
+## Enquiries
+
+`functions/api/enquire.ts` validates enquiries and sends them via Resend. Set these as
+Cloudflare Pages environment variables (dashboard → project → Settings → Environment
+variables):
+
+- `RESEND_API_KEY` — required; without it the form falls back to the visitor's mail client.
+- `ENQUIRY_FROM` — optional verified sender, e.g. `HAVN <stay@havn-retreat.no>`.
+
+The client falls back to a prefilled `mailto:` if the endpoint is unavailable, so the form
+still works before the function is configured.
+
 ## Notes
 
 - Scene content lives in `src/data/scenes.ts`. Add a scene there and wire

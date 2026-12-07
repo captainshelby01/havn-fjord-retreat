@@ -1,3 +1,4 @@
+import { FloorPlan } from './FloorPlan'
 import { Eyebrow, ImageTile, MetaList, SectionHeading } from './primitives'
 
 const facts = [
@@ -59,6 +60,7 @@ export function TheHouseSection() {
             <ImageTile
               name="housekitchen"
               alt="Dark walnut kitchen with a pale stone island, warm under-cabinet light and floor-to-ceiling windows overlooking mountains"
+              tone="warm"
             />
             <figcaption>
               <Eyebrow tone="dark" rule={false}>
@@ -76,7 +78,7 @@ export function TheHouseSection() {
           </div>
           <ul className="amenities-grid">
             {amenities.map((item, index) => (
-              <li className="amenity" key={item.title}>
+              <li className="amenity" key={item.title} data-reveal style={{ transitionDelay: `${index * 60}ms` }}>
                 <span className="amenity__index">0{index + 1}</span>
                 <h4>{item.title}</h4>
                 <p>{item.detail}</p>
@@ -84,6 +86,8 @@ export function TheHouseSection() {
             ))}
           </ul>
         </div>
+
+        <FloorPlan />
       </div>
     </section>
   )

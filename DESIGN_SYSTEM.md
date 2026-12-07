@@ -25,6 +25,7 @@ Existing hero tokens are retained and extended.
 | `--oak` | `#B08D64` | Warm accent, rules, hover states |
 | `--grey` | `#9AA3A8` | Muted labels and secondary copy |
 | `--brass` | `#B69A6B` | Index numbers, small accents, focus ring |
+| `--brass-warm` | `#D9BE90` | Brass accents on walnut/slate where small text must meet AA |
 | `--amber` | `#E8A45C` | Fire/lamp glow, warm section wash only |
 
 Derived utilities:
@@ -34,11 +35,11 @@ Derived utilities:
 - `--hairline: rgba(255, 255, 255, 0.24)` — borders on dark.
 - `--hairline-strong: rgba(255, 255, 255, 0.40)` — hover/focus borders.
 - `--text-muted: rgba(247, 248, 246, 0.72)` — secondary copy on dark.
-- `--text-faint: rgba(247, 248, 246, 0.55)` — utility labels on dark.
+- `--text-faint: rgba(247, 248, 246, 0.65)` — utility labels on dark.
 
 Colour rules:
 
-- Body text never falls below 4.5:1 contrast; utility labels never below 3:1 at their size.
+- Body text never falls below 4.5:1 contrast; utility labels meet 4.5:1 as normal-size text, and 3:1 only where text is large (18pt/24px, or 14pt/18.66px bold).
 - Warm tokens are used only on interior/lifestyle sections; cool tokens on landscape/arrival sections.
 - No gradients larger than a soft scrim behind text. No neon, no pure white surfaces against snow text.
 

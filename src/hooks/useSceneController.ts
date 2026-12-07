@@ -17,7 +17,7 @@ export function useSceneController(duration: number) {
   const goTo = useCallback(
     (target: string) => {
       const current = currentRef.current
-      if (target === current || isTransitioning || !scenes.some((scene) => scene.id === target)) return
+      if (target === current || !scenes.some((scene) => scene.id === target)) return
 
       setDirection(sceneIndex(target) >= sceneIndex(current) ? 'forward' : 'backward')
       setPreviousId(current)
@@ -32,7 +32,7 @@ export function useSceneController(duration: number) {
         timerRef.current = null
       }, duration)
     },
-    [duration, isTransitioning],
+    [duration],
   )
 
   const step = useCallback(

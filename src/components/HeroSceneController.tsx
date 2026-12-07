@@ -1,5 +1,6 @@
 import { useEffect, useRef, type TouchEvent } from 'react'
-import { sceneById, scenes } from '../data/scenes'
+import { useEnquiry } from '../context/EnquiryContext'
+import { sceneById, sceneIndex, scenes } from '../data/scenes'
 import { usePointerParallax } from '../hooks/usePointerParallax'
 import { useReducedMotion } from '../hooks/useReducedMotion'
 import { useSceneController } from '../hooks/useSceneController'
@@ -10,6 +11,7 @@ import { SceneProgress } from './SceneProgress'
 import { SiteHeader } from './SiteHeader'
 
 export function HeroSceneController() {
+  const { openEnquiry, enquiryOpen, menuOpen } = useEnquiry()
   const reducedMotion = useReducedMotion()
   const duration = reducedMotion ? 200 : 800
   const { currentId, previousId, direction, transitionKey, goTo, step } =
@@ -32,7 +34,13 @@ export function HeroSceneController() {
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
+      if (enquiryOpen || menuOpen) return
       if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return
+      const hero = heroRef.current
+      if (hero) {
+        const rect = hero.getBoundingClientRect()
+        if (rect.bottom <= 80 || rect.top >= window.innerHeight) return
+      }
       const target = event.target as HTMLElement | null
       if (target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName)) return
       event.preventDefault()
@@ -40,7 +48,7 @@ export function HeroSceneController() {
     }
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
-  }, [step])
+  }, [step, enquiryOpen, menuOpen, heroRef])
 
   const onTouchStart = (event: TouchEvent<HTMLElement>) => {
     touchStartX.current = event.touches[0]?.clientX ?? null
@@ -82,28 +90,35 @@ export function HeroSceneController() {
 
       <div className="hero__scrim" aria-hidden="true" />
 
-      <SiteHeader
-        current={scene}
-        onHome={() => goTo('exterior')}
-        onHouse={() => goTo('lounge')}
-        onBooking={() => goTo('booking')}
-      />
+      <SiteHeader />
+
+      <h1 className="sr-only">HAVN — Fjord Retreat, Norway</h1>
 
       <div className="hero__content" key={`content-${scene.id}-${transitionKey}`}>
         <p className="hero__eyebrow">{scene.eyebrow}</p>
-        <h1 className="hero__title">
+        <p className="hero__title">
           <span>{scene.title}</span>
           <em>{scene.accent}</em>
-        </h1>
+        </p>
       </div>
 
-      <RoomInfoPanel scene={scene} transitionKey={transitionKey} onNavigate={goTo} />
+      <RoomInfoPanel
+        scene={scene}
+        transitionKey={transitionKey}
+        onNavigate={goTo}
+        onEnquire={openEnquiry}
+      />
 
       <div className="hero__bottom">
         <p className="hero__hint">
           <span className="hero__hint-line" aria-hidden="true" />
-          Move through the house
+          Move through the rooms
         </p>
+        <span className="hero__scene-count">
+          {String(sceneIndex(currentId) + 1).padStart(2, '0')} /{' '}
+          {String(scenes.length).padStart(2, '0')}
+          <span className="hero__scene-count__label"> · {scene.label}</span>
+        </span>
         <SceneProgress currentId={currentId} onSelect={goTo} />
         <SceneNavigation onPrevious={() => step(-1)} onNext={() => step(1)} />
       </div>

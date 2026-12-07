@@ -10,13 +10,70 @@
       content="HAVN is a quiet architectural retreat on the edge of the Sognefjord. Four bedrooms, eight guests, and long views across the water."
     />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Update these URLs when a custom domain replaces the Pages preview domain. -->
+    <link rel="canonical" href="https://havn-fjord-retreat.pages.dev/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="HAVN Fjord Retreat" />
+    <meta property="og:title" content="HAVN — Fjord Retreat, Norway" />
+    <meta
+      property="og:description"
+      content="A quiet house between mountain and water on the Sognefjord. Four bedrooms, eight guests, and long views across the fjord."
+    />
+    <meta property="og:url" content="https://havn-fjord-retreat.pages.dev/" />
+    <meta property="og:image" content="https://havn-fjord-retreat.pages.dev/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="800" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="HAVN — Fjord Retreat, Norway" />
+    <meta
+      name="twitter:description"
+      content="A quiet architectural retreat on the edge of the Sognefjord."
+    />
+    <meta name="twitter:image" content="https://havn-fjord-retreat.pages.dev/og-image.jpg" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "VacationRental",
+        "name": "HAVN Fjord Retreat",
+        "description": "A quiet architectural retreat on the edge of the Sognefjord. Four bedrooms, eight guests, and long views across the water.",
+        "url": "https://havn-fjord-retreat.pages.dev/",
+        "image": "https://havn-fjord-retreat.pages.dev/og-image.jpg",
+        "email": "stay@havn-retreat.no",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Sognefjord",
+          "addressCountry": "NO"
+        },
+        "maximumAttendeeCapacity": 8,
+        "numberOfRooms": 4,
+        "priceRange": "From €480 per night",
+        "amenityFeature": [
+          { "@type": "LocationFeatureSpecification", "name": "Private sauna", "value": true },
+          { "@type": "LocationFeatureSpecification", "name": "Wood-burning stove", "value": true },
+          { "@type": "LocationFeatureSpecification", "name": "Architect's kitchen", "value": true },
+          { "@type": "LocationFeatureSpecification", "name": "Waterside terrace", "value": true },
+          { "@type": "LocationFeatureSpecification", "name": "Cold plunge", "value": true }
+        ]
+      }
+    </script>
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,400;1,500&family=Inter:wght@400;500;600&family=Outfit:wght@500;600;700;800&display=swap"
       rel="stylesheet"
     />
-    <link rel="preload" as="image" href="/images/exterior-1440.avif" type="image/avif" />
+    <link
+      rel="preload"
+      as="image"
+      href="/images/exterior-1440.avif"
+      imagesrcset="/images/exterior-960.avif 960w, /images/exterior-1440.avif 1440w, /images/exterior-1920.avif 1920w"
+      imagesizes="100vw"
+      type="image/avif"
+      fetchpriority="high"
+    />
   </head>
   <body>
     <div id="root"></div>

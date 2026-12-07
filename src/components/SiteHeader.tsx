@@ -1,47 +1,70 @@
-import { useEffect, useState } from 'react'
-import type { Scene } from '../data/scenes'
+import { useEffect, useRef } from 'react'
+import { useEnquiry } from '../context/EnquiryContext'
+import { setBackgroundInert } from '../lib/a11y'
+import { primaryNavigation } from '../data/navigation'
 
-type Props = {
-  current: Scene
-  onHome: () => void
-  onHouse: () => void
-  onBooking: () => void
-}
+export function SiteHeader() {
+  const { openEnquiry, menuOpen, setMenuOpen } = useEnquiry()
+  const toggleRef = useRef<HTMLButtonElement>(null)
+  const closeRef = useRef<HTMLButtonElement>(null)
+  const menuRef = useRef<HTMLDivElement>(null)
+  const restoreFocusRef = useRef(true)
 
-export function SiteHeader({ current, onHome, onHouse, onBooking }: Props) {
-  const [menuOpen, setMenuOpen] = useState(false)
+  const openMenu = () => {
+    restoreFocusRef.current = true
+    setMenuOpen(true)
+  }
+
+  const closeMenu = (restoreFocus = true) => {
+    restoreFocusRef.current = restoreFocus
+    setMenuOpen(false)
+  }
 
   useEffect(() => {
     if (!menuOpen) return
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setMenuOpen(false)
-    }
-    window.addEventListener('keydown', onKeyDown)
-    return () => window.removeEventListener('keydown', onKeyDown)
-  }, [menuOpen])
 
-  const closeAnd = (action: () => void) => () => {
-    setMenuOpen(false)
-    action()
-  }
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    setBackgroundInert(true, false)
+    closeRef.current?.focus()
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        event.preventDefault()
+        closeMenu()
+        return
+      }
+
+      if (event.key !== 'Tab') return
+      const focusable = menuRef.current?.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled])',
+      )
+      if (!focusable?.length) return
+
+      const first = focusable[0]
+      const last = focusable[focusable.length - 1]
+
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault()
+        last.focus()
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault()
+        first.focus()
+      }
+    }
+
+    document.addEventListener('keydown', onKeyDown)
+    return () => {
+      document.body.style.overflow = previousOverflow
+      setBackgroundInert(false, false)
+      document.removeEventListener('keydown', onKeyDown)
+      if (restoreFocusRef.current) toggleRef.current?.focus()
+    }
+  }, [menuOpen])
 
   return (
     <header className="site-header">
       <nav className="site-header__inner" aria-label="Primary navigation">
-        <div className="site-header__left">
-          <button
-            className={`pill pill--filled${current.id === 'exterior' ? ' is-current' : ''}`}
-            type="button"
-            onClick={onHome}
-            aria-current={current.id === 'exterior' ? 'page' : undefined}
-          >
-            Home
-          </button>
-          <button className="pill pill--outline" type="button" onClick={onHouse}>
-            The House
-          </button>
-        </div>
-
         <a className="brand" href="#main" aria-label="HAVN, fjord retreat, Norway">
           <svg className="brand__mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
             <path d="M3 11 12 4l9 7v9H3z" fill="none" stroke="currentColor" strokeWidth="1.4" />
@@ -52,58 +75,55 @@ export function SiteHeader({ current, onHome, onHouse, onBooking }: Props) {
         </a>
 
         <div className="site-header__right">
-          <a className="header-link" href="mailto:stay@havn-retreat.no">
-            Contact
-          </a>
-          <button className="header-link header-link--book" type="button" onClick={onBooking}>
-            Book a Stay <span aria-hidden="true">→</span>
+          <button className="header-link header-link--book" type="button" onClick={openEnquiry}>
+            Enquire <span aria-hidden="true">→</span>
+          </button>
+          <button
+            ref={toggleRef}
+            className="menu-toggle"
+            type="button"
+            aria-expanded={menuOpen}
+            aria-controls="mobile-menu"
+            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+            onClick={() => (menuOpen ? closeMenu() : openMenu())}
+          >
+            <span className="menu-toggle__label">{menuOpen ? 'Close' : 'Menu'}</span>
+            <span className="menu-toggle__bars" aria-hidden="true">
+              <span />
+              <span />
+            </span>
           </button>
         </div>
-
-        <button
-          className="menu-toggle"
-          type="button"
-          aria-expanded={menuOpen}
-          aria-controls="mobile-menu"
-          aria-label={menuOpen ? 'Close menu' : 'Open menu'}
-          onClick={() => setMenuOpen((open) => !open)}
-        >
-          <span />
-          <span />
-        </button>
       </nav>
 
       {menuOpen && (
-        <div className="mobile-menu" id="mobile-menu">
+        <div
+          className="mobile-menu"
+          id="mobile-menu"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Site menu"
+          ref={menuRef}
+        >
           <button
+            ref={closeRef}
             className="mobile-menu__close"
             type="button"
             aria-label="Close menu"
-            onClick={() => setMenuOpen(false)}
+            onClick={() => closeMenu()}
           >
             ×
           </button>
-          <nav aria-label="Mobile navigation">
-            <button type="button" onClick={closeAnd(onHome)}>
-              Home
-            </button>
-            <button type="button" onClick={closeAnd(onHouse)}>
-              The House
-            </button>
-            <button type="button" onClick={closeAnd(() => onBooking())}>
-              Your Stay
-            </button>
-            <a href="mailto:stay@havn-retreat.no" onClick={() => setMenuOpen(false)}>
-              Contact
-            </a>
+          <nav aria-label="Site sections">
+            {primaryNavigation.map((item) => (
+              <a href={item.href} key={item.label} onClick={() => closeMenu(false)}>
+                {item.label}
+              </a>
+            ))}
           </nav>
           <p className="mobile-menu__foot">Sognefjord, Norway · Year-round</p>
         </div>
       )}
-
-      <button className="mobile-book" type="button" onClick={onBooking}>
-        Book a Stay <span aria-hidden="true">→</span>
-      </button>
     </header>
   )
 }

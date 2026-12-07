@@ -2,6 +2,7 @@ export type SceneAction = {
   label: string
   target?: string
   href?: string
+  enquire?: boolean
 }
 
 export type SceneMeta = {
@@ -36,6 +37,8 @@ export const scenes: Scene[] = [
     meta: [
       { label: 'Location', value: 'Sognefjord, Norway' },
       { label: 'Sleeps', value: '8 guests' },
+      { label: 'From', value: '€480 / night' },
+      { label: 'Reply', value: 'Within 24 hours' },
       { label: 'Bedrooms', value: '4' },
       { label: 'Area', value: '220 m²' },
       { label: 'Stay', value: 'Entire house' },
@@ -45,8 +48,8 @@ export const scenes: Scene[] = [
     previousScene: 'booking',
     nextScene: 'lounge',
     actions: [
-      { label: 'Explore the house', target: 'lounge' },
-      { label: 'Book a stay', target: 'booking' },
+      { label: 'Explore the lounge', target: 'lounge' },
+      { label: 'Enquire about a stay', enquire: true },
     ],
     tone: 'cool',
   },
@@ -93,7 +96,7 @@ export const scenes: Scene[] = [
     nextScene: 'bedrooms',
     actions: [
       { label: 'Return to the lounge', target: 'lounge' },
-      { label: 'View the dining area', target: 'bedrooms' },
+      { label: 'See the bedrooms', target: 'bedrooms' },
     ],
     tone: 'warm',
   },
@@ -139,7 +142,7 @@ export const scenes: Scene[] = [
     nextScene: 'booking',
     actions: [
       { label: 'Return to the house', target: 'exterior' },
-      { label: 'Check availability', target: 'booking' },
+      { label: 'Check availability', enquire: true },
     ],
     tone: 'warm',
   },
@@ -162,7 +165,7 @@ export const scenes: Scene[] = [
     nextScene: 'exterior',
     actions: [
       { label: 'Return to the house', target: 'exterior' },
-      { label: 'Start an enquiry', href: 'mailto:stay@havn-retreat.no?subject=Stay%20enquiry' },
+      { label: 'Start an enquiry', enquire: true },
     ],
     tone: 'cool',
   },

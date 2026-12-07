@@ -34,7 +34,8 @@ export function IntroductionSection() {
           <figure className="intro__media">
             <ImageTile
               name="fjord"
-              alt="Snow-covered fjord at dusk with a small red cabin on the shore and snowy mountains under a soft pink sky"
+              alt="Steep dark Norwegian fjord mountains framing a snow-dusted valley and calm water under a warm dusk sky"
+              tone="cool"
             />
             <figcaption className="intro__caption">
               <Eyebrow tone="dark" rule={false}>

@@ -1,3 +1,4 @@
+import { useEnquiry } from '../context/EnquiryContext'
 import { Eyebrow, ImageTile, MetaList, SectionHeading, TextLink } from './primitives'
 
 const loungeMeta = [
@@ -46,6 +47,8 @@ const rooms = [
 ]
 
 export function RoomsSection() {
+  const { openEnquiry } = useEnquiry()
+
   return (
     <section className="section section--rooms" id="rooms" aria-labelledby="rooms-title">
       <div className="container">
@@ -63,6 +66,7 @@ export function RoomsSection() {
             <ImageTile
               name="lounge"
               alt="Timber-lined lounge with a grey sofa and glass doors opening onto a wooden terrace with a dining table and mountain view"
+              tone="warm"
             />
             <figcaption>
               <Eyebrow tone="dark" rule={false}>
@@ -80,9 +84,7 @@ export function RoomsSection() {
               quiet natural materials make a warm place to slow down.
             </p>
             <MetaList items={loungeMeta} />
-            <TextLink href="mailto:stay@havn-retreat.no?subject=Stay%20enquiry">
-              Enquire about a stay
-            </TextLink>
+            <TextLink onClick={openEnquiry}>Enquire about a stay</TextLink>
           </div>
         </div>
 
@@ -100,7 +102,7 @@ export function RoomsSection() {
         <div className="room-grid">
           {rooms.map((room) => (
             <article className="room-card" key={room.name}>
-              <ImageTile name={room.image} alt={room.alt} />
+              <ImageTile name={room.image} alt={room.alt} tone="warm" />
               <div className="room-card__body">
                 <span className="room-card__index">{room.index}</span>
                 <h4>{room.name}</h4>

@@ -96,27 +96,40 @@ export function ImageTile({
   alt,
   className = '',
   eager = false,
+  sizes = '100vw',
+  width = 1920,
+  height = 1080,
+  tone,
+  objectPosition,
 }: {
   name: string
   alt: string
   className?: string
   eager?: boolean
+  sizes?: string
+  width?: number
+  height?: number
+  tone?: 'cool' | 'warm'
+  objectPosition?: string
 }) {
   const srcSet = (format: string) =>
     [960, 1440, 1920].map((width) => `/images/${name}-${width}.${format} ${width}w`).join(', ')
 
+  const classes = [tone ? `media--${tone}` : '', className].filter(Boolean).join(' ')
+
   return (
-    <picture className={className}>
-      <source type="image/avif" srcSet={srcSet('avif')} sizes="100vw" />
-      <source type="image/webp" srcSet={srcSet('webp')} sizes="100vw" />
+    <picture className={classes}>
+      <source type="image/avif" srcSet={srcSet('avif')} sizes={sizes} />
+      <source type="image/webp" srcSet={srcSet('webp')} sizes={sizes} />
       <img
         src={`/images/${name}-1440.jpg`}
         alt={alt}
-        width={1920}
-        height={1080}
+        width={width}
+        height={height}
         loading={eager ? 'eager' : 'lazy'}
         fetchPriority={eager ? 'high' : 'auto'}
         decoding="async"
+        style={objectPosition ? { objectPosition } : undefined}
       />
     </picture>
   )
