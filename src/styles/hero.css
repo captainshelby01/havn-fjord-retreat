@@ -105,7 +105,7 @@
 .site-header__right {
   display: flex;
   align-items: center;
-  gap: 56px;
+  gap: 80px;
   justify-content: flex-end;
 }
 
