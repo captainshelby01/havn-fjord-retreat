@@ -12,7 +12,11 @@
   --amber: #e8a45c;
 
   --glass: rgba(11, 21, 29, 0.5);
+  --surface-1: rgba(247, 248, 246, 0.04);
   --hairline: rgba(255, 255, 255, 0.24);
+  --hairline-strong: rgba(255, 255, 255, 0.4);
+  --text-muted: rgba(247, 248, 246, 0.72);
+  --text-faint: rgba(247, 248, 246, 0.55);
   --shadow: 0 18px 60px rgba(0, 0, 0, 0.28);
 
   --font-display: 'Outfit', 'Inter', system-ui, sans-serif;

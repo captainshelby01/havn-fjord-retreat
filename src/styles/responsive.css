@@ -28,7 +28,8 @@
   }
 
   .intro__grid,
-  .house__intro {
+  .house__intro,
+  .rooms__feature {
     gap: 56px;
   }
 
@@ -38,6 +39,24 @@
 
   .house__amenities {
     margin-top: 96px;
+    padding-top: 64px;
+  }
+
+  .rooms__grid-head {
+    margin-top: 96px;
+    padding-top: 64px;
+  }
+
+  .room-grid {
+    gap: 16px;
+  }
+
+  .experience__row {
+    gap: 56px;
+    padding: 64px 0;
+  }
+
+  .experience__outro {
     padding-top: 64px;
   }
 
@@ -74,9 +93,58 @@
   }
 
   .intro__grid,
-  .house__intro {
+  .house__intro,
+  .rooms__feature {
     grid-template-columns: 1fr;
     gap: 48px;
+  }
+
+  .rooms__feature {
+    margin-top: 48px;
+  }
+
+  .rooms__feature-lead {
+    font-size: 17px;
+  }
+
+  .rooms__grid-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    margin-top: 64px;
+    padding-top: 48px;
+  }
+
+  .room-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-top: 32px;
+  }
+
+  .room-card__body {
+    padding: 20px;
+  }
+
+  .experience__rows {
+    margin-top: 48px;
+  }
+
+  .experience__row,
+  .experience__row--reverse {
+    grid-template-columns: 1fr;
+    gap: 48px;
+    padding: 64px 0;
+  }
+
+  .experience__row--reverse .experience__media,
+  .experience__row--reverse .experience__copy {
+    order: initial;
+  }
+
+  .experience__outro {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
   }
 
   .house__media picture {
@@ -265,6 +333,10 @@
     display: none;
   }
 
+  .room-grid {
+    grid-template-columns: 1fr;
+  }
+
   .hero__title {
     font-size: clamp(48px, 15vw, 72px);
   }
@@ -339,7 +411,13 @@
   .intro__media img,
   .intro__media picture:hover img,
   .house__media img,
-  .house__media picture:hover img {
+  .house__media picture:hover img,
+  .rooms__feature-media img,
+  .rooms__feature-media picture:hover img,
+  .room-card img,
+  .room-card:hover img,
+  .experience__media img,
+  .experience__media picture:hover img {
     transition: none !important;
     transform: none !important;
   }
